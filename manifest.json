@@ -1,0 +1,11 @@
+{
+  "name": "pulso",
+  "version": "1.0.0",
+  "description": "Pulso project utilities for Mexican PyME SaaS products",
+  "commands": [
+    {
+      "name": "roadmap",
+      "description": "Generate visual SVG roadmap from GitHub milestones and issues"
+    }
+  ]
+}

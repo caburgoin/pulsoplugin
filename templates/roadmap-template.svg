@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 600">
+  <!--
+    ROADMAP SVG TEMPLATE
+    Replace {{PLACEHOLDER}} values with actual data
+
+    Variables:
+    - {{PROJECT_NAME}} - Project title
+    - {{PROJECT_TAGLINE}} - Subtitle/description
+    - {{PROGRESS_PERCENT}} - 0-100
+    - {{PROGRESS_WIDTH}} - calculated: 900 * (percent/100)
+    - {{PROGRESS_TEXT}} - e.g. "80% Complete (8/10 Features)"
+    - {{FEATURES_COMPLETE}} - count
+    - {{FEATURES_TOTAL}} - count
+    - {{OPEN_ISSUES}} - count
+    - {{MERGED_PRS}} - count
+    - {{LAST_UPDATED}} - date string
+    - {{REPO_URL}} - github.com/owner/repo
+  -->
+
+  <defs>
+    <linearGradient id="headerGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#6366f1"/>
+      <stop offset="100%" style="stop-color:#8b5cf6"/>
+    </linearGradient>
+    <linearGradient id="doneGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#10b981"/>
+      <stop offset="100%" style="stop-color:#34d399"/>
+    </linearGradient>
+    <linearGradient id="progressGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#f59e0b"/>
+      <stop offset="100%" style="stop-color:#fbbf24"/>
+    </linearGradient>
+    <linearGradient id="waitingGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#6b7280"/>
+      <stop offset="100%" style="stop-color:#9ca3af"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="2" dy="2" stdDeviation="3" flood-opacity="0.15"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1000" height="600" fill="#f8fafc"/>
+
+  <!-- Header -->
+  <rect x="0" y="0" width="1000" height="70" fill="url(#headerGrad)"/>
+  <text x="500" y="35" text-anchor="middle" fill="white" font-family="system-ui, -apple-system, sans-serif" font-size="24" font-weight="bold">{{PROJECT_NAME}}</text>
+  <text x="500" y="55" text-anchor="middle" fill="rgba(255,255,255,0.8)" font-family="system-ui, sans-serif" font-size="14">{{PROJECT_TAGLINE}}</text>
+
+  <!-- Progress Bar -->
+  <rect x="50" y="85" width="900" height="30" rx="15" fill="#e2e8f0"/>
+  <rect x="50" y="85" width="{{PROGRESS_WIDTH}}" height="30" rx="15" fill="url(#doneGrad)"/>
+  <text x="500" y="105" text-anchor="middle" fill="white" font-family="system-ui, sans-serif" font-size="14" font-weight="bold">{{PROGRESS_TEXT}}</text>
+
+  <!-- Legend -->
+  <g transform="translate(680, 125)">
+    <rect x="0" y="0" width="16" height="16" rx="4" fill="url(#doneGrad)"/>
+    <text x="22" y="13" fill="#374151" font-family="system-ui, sans-serif" font-size="12">Done</text>
+    <rect x="70" y="0" width="16" height="16" rx="4" fill="url(#progressGrad)"/>
+    <text x="92" y="13" fill="#374151" font-family="system-ui, sans-serif" font-size="12">In Progress</text>
+    <rect x="170" y="0" width="16" height="16" rx="4" fill="url(#waitingGrad)"/>
+    <text x="192" y="13" fill="#374151" font-family="system-ui, sans-serif" font-size="12">Waiting</text>
+  </g>
+
+  <!-- Milestones Timeline -->
+  <line x1="100" y1="180" x2="900" y2="180" stroke="#cbd5e1" stroke-width="4" stroke-linecap="round"/>
+
+  <!--
+    MILESTONE NODES - Generate dynamically
+    Template for each milestone:
+
+    <g transform="translate(X_POSITION, 155)">
+      <circle cx="0" cy="25" r="20" fill="url(#STATUS_Grad)" filter="url(#shadow)"/>
+      <text x="0" y="30" text-anchor="middle" fill="white" font-family="system-ui, sans-serif" font-size="12" font-weight="bold">M{{N}}</text>
+      <text x="0" y="60" text-anchor="middle" fill="#374151" font-family="system-ui, sans-serif" font-size="11" font-weight="600">{{TITLE}}</text>
+      <text x="0" y="75" text-anchor="middle" fill="#6b7280" font-family="system-ui, sans-serif" font-size="10">{{FEATURES}}</text>
+    </g>
+
+    X positions for 6 milestones: 100, 260, 420, 580, 740, 900
+  -->
+
+  <!-- {{MILESTONE_NODES}} -->
+
+  <!--
+    FEATURE CARDS - Generate dynamically
+    Template for each feature card:
+
+    <g transform="translate(X, Y)">
+      <rect width="175" height="90" rx="8" fill="white" stroke="{{BORDER_COLOR}}" stroke-width="2" filter="url(#shadow)"/>
+      <rect width="175" height="28" rx="8" fill="url(#{{STATUS}}Grad)"/>
+      <rect x="0" y="14" width="175" height="14" fill="url(#{{STATUS}}Grad)"/>
+      <text x="12" y="18" fill="white" font-family="system-ui, sans-serif" font-size="11" font-weight="bold">{{FEATURE_TITLE}}</text>
+      <text x="12" y="48" fill="#374151" font-family="system-ui, sans-serif" font-size="10">{{LINE_1}}</text>
+      <text x="12" y="62" fill="#374151" font-family="system-ui, sans-serif" font-size="10">{{LINE_2}}</text>
+      <text x="12" y="80" fill="{{STATUS_COLOR}}" font-family="system-ui, sans-serif" font-size="10" font-weight="600">{{STATUS_TEXT}}</text>
+    </g>
+
+    Grid positions (5 columns, 2 rows):
+    Row 1 Y=260: X = 50, 240, 430, 620, 810
+    Row 2 Y=365: X = 50, 240, 430, 620, 810
+
+    Status colors:
+    - done: border=#10b981, text=#10b981
+    - progress: border=#f59e0b, text=#f59e0b
+    - waiting: border=#6b7280, text=#6b7280
+  -->
+
+  <!-- {{FEATURE_CARDS}} -->
+
+  <!-- Stats Box -->
+  <g transform="translate(620, 470)">
+    <rect width="365" height="90" rx="8" fill="white" stroke="#e2e8f0" stroke-width="2" filter="url(#shadow)"/>
+    <text x="182" y="25" text-anchor="middle" fill="#374151" font-family="system-ui, sans-serif" font-size="14" font-weight="bold">Project Stats</text>
+    <line x1="20" y1="35" x2="345" y2="35" stroke="#e2e8f0" stroke-width="1"/>
+    <text x="30" y="55" fill="#6b7280" font-family="system-ui, sans-serif" font-size="11">Features Complete:</text>
+    <text x="140" y="55" fill="#10b981" font-family="system-ui, sans-serif" font-size="11" font-weight="bold">{{FEATURES_COMPLETE}}/{{FEATURES_TOTAL}}</text>
+    <text x="200" y="55" fill="#6b7280" font-family="system-ui, sans-serif" font-size="11">Open Issues:</text>
+    <text x="280" y="55" fill="#f59e0b" font-family="system-ui, sans-serif" font-size="11" font-weight="bold">{{OPEN_ISSUES}}</text>
+    <text x="30" y="75" fill="#6b7280" font-family="system-ui, sans-serif" font-size="11">Merged PRs:</text>
+    <text x="110" y="75" fill="#6366f1" font-family="system-ui, sans-serif" font-size="11" font-weight="bold">{{MERGED_PRS}}</text>
+  </g>
+
+  <!-- Footer -->
+  <text x="500" y="585" text-anchor="middle" fill="#9ca3af" font-family="system-ui, sans-serif" font-size="11">Last updated: {{LAST_UPDATED}} | {{REPO_URL}}</text>
+</svg>
